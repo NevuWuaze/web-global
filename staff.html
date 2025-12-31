@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Staff - Unity Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .staff-panel { min-height: 100vh; background: var(--dark-color); padding: 2rem 0; }
+        .staff-header { background: var(--darker-color); padding: 1rem 0; border-bottom: 1px solid var(--primary-color); margin-bottom: 2rem; }
+        .staff-nav { display: flex; gap: 2rem; margin-bottom: 2rem; }
+        .staff-nav a { color: var(--light-color); text-decoration: none; padding: 0.5rem 1rem; border-radius: var(--border-radius); transition: var(--transition); }
+        .staff-nav a:hover, .staff-nav a.active { background: var(--primary-color); color: var(--white-color); }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .dashboard-card { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: var(--border-radius); border: 1px solid rgba(76, 175, 80, 0.2); }
+        .dashboard-card h3 { color: var(--primary-color); margin-bottom: 1rem; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .stat-box { background: rgba(76, 175, 80, 0.1); padding: 1.5rem; border-radius: var(--border-radius); text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); }
+        .stat-label { color: var(--light-color); opacity: 0.8; }
+        .data-table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.05); border-radius: var(--border-radius); overflow: hidden; }
+        .data-table th, .data-table td { padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .data-table th { background: var(--primary-color); color: var(--white-color); }
+        .online-indicator { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-color); margin-right: 0.5rem; }
+        .offline-indicator { background: #f44336; }
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="staff-panel">
+        <div class="staff-header">
+            <div class="container">
+                <h1 style="color: var(--primary-color); font-family: var(--font-primary);">Panel de Staff - Unity Network</h1>
+                <p style="color: var(--light-color); opacity: 0.8;">Bienvenido, admin | <a href="index.html" style="color: var(--secondary-color);">Volver al sitio</a></p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="staff-nav">
+                <a href="#" class="nav-link active" onclick="showSection('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showSection('players')">Jugadores</a>
+                <a href="#" class="nav-link" onclick="showSection('logs')">Logs</a>
+                <a href="#" class="nav-link" onclick="showSection('stats')">Estadísticas</a>
+            </nav>
+            
+            <div id="dashboard-section" class="section active">
+                <h2 style="color: var(--primary-color); margin-bottom: 2rem;">Dashboard General</h2>
+                
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Usuarios Totales</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Jugadores Online</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Miembros Staff</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">Sesiones Activas</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Jugadores Online</h3>
+                        <div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <span class="online-indicator"></span>
+                                <span>ShadowKnight (257h)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <span class="online-indicator"></span>
+                                <span>CrystalMage (248h)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <span class="online-indicator"></span>
+                                <span>FireBuilder (229h)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Actividad del Staff</h3>
+                        <div>
+                            <div style="margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <strong>admin</strong> - Login - <span style="opacity: 0.7;">Hace 2 min</span>
+                            </div>
+                            <div style="margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <strong>admin</strong> - Dashboard - <span style="opacity: 0.7;">Hace 2 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Top Jugadores</h3>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>ShadowKnight</span>
+                                <span style="color: var(--primary-color);">257h 0m</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>CrystalMage</span>
+                                <span style="color: var(--primary-color);">248h 30m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="players-section" class="section">
+                <h2 style="color: var(--primary-color); margin-bottom: 2rem;">Gestión de Jugadores</h2>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Estado</th>
+                            <th>Jugador</th>
+                            <th>Tiempo</th>
+                            <th>Última Conexión</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="online-indicator"></span></td>
+                            <td>ShadowKnight</td>
+                            <td>257h</td>
+                            <td>Ahora</td>
+                            <td><button class="btn btn--secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td><span class="online-indicator offline-indicator"></span></td>
+                            <td>CrystalMage</td>
+                            <td>248h</td>
+                            <td>Hace 2h</td>
+                            <td><button class="btn btn--secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td><span class="online-indicator"></span></td>
+                            <td>FireBuilder</td>
+                            <td>229h</td>
+                            <td>Ahora</td>
+                            <td><button class="btn btn--secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Ver</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="logs-section" class="section">
+                <h2 style="color: var(--primary-color); margin-bottom: 2rem;">Logs del Staff</h2>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Staff</th>
+                            <th>Acción</th>
+                            <th>Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2024-12-15 14:30</td>
+                            <td>admin</td>
+                            <td>login</td>
+                            <td>Staff login</td>
+                        </tr>
+                        <tr>
+                            <td>2024-12-15 14:31</td>
+                            <td>admin</td>
+                            <td>dashboard</td>
+                            <td>Dashboard access</td>
+                        </tr>
+                        <tr>
+                            <td>2024-12-15 14:32</td>
+                            <td>admin</td>
+                            <td>view_players</td>
+                            <td>Players list view</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="stats-section" class="section">
+                <h2 style="color: var(--primary-color); margin-bottom: 2rem;">Estadísticas</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Top Kills</h3>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#1 ShadowKnight</span>
+                                <span style="color: var(--primary-color);">1,542</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#2 CrystalMage</span>
+                                <span style="color: var(--primary-color);">1,489</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#3 FireBuilder</span>
+                                <span style="color: var(--primary-color);">1,375</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Top Tiempo</h3>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#1 ShadowKnight</span>
+                                <span style="color: var(--primary-color);">257h</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#2 CrystalMage</span>
+                                <span style="color: var(--primary-color);">248h</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>#3 FireBuilder</span>
+                                <span style="color: var(--primary-color);">229h</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Estadísticas Generales</h3>
+                        <div>
+                            <div style="margin-bottom: 0.5rem;">Total Kills: <span style="color: var(--primary-color);">45,230</span></div>
+                            <div style="margin-bottom: 0.5rem;">Total Deaths: <span style="color: var(--primary-color);">23,145</span></div>
+                            <div style="margin-bottom: 0.5rem;">Bloques Rotos: <span style="color: var(--primary-color);">2,847,392</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(sectionName + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

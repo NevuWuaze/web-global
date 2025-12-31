@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Network - Servidor de Minecraft</title>
+    <meta name="description" content="Unity Network - El mejor servidor de Minecraft. Unidos en un solo mundo.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__logo">
+                    <span class="logo-text">Unity Network</span>
+                </div>
+                
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#inicio" class="nav__link active">Inicio</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#modos" class="nav__link">Modos</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#comunidad" class="nav__link">Comunidad</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#noticias" class="nav__link">Noticias</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#soporte" class="nav__link">Soporte</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav__actions">
+                    <button class="btn btn--primary" id="login-btn">Iniciar Sesión</button>
+                    <div class="user-menu" id="user-menu" style="display: none;">
+                        <span class="user-name" id="user-name"></span>
+                        <div class="user-dropdown">
+                            <button class="btn btn--secondary" id="profile-btn">Mi Perfil</button>
+                            <button class="btn btn--secondary" id="link-account-btn">Vincular Cuenta</button>
+                            <a href="staff.html" class="btn btn--secondary" id="staff-panel-btn" style="display: none; text-decoration: none;">Panel Staff</a>
+                            <button class="btn btn--secondary" id="logout-btn">Cerrar Sesión</button>
+                        </div>
+                    </div>
+                    <div class="nav__toggle" id="nav-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero__bg">
+            <div class="particles"></div>
+        </div>
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">Unity Network</h1>
+                <p class="hero__subtitle">Unidos en un solo mundo</p>
+                
+                <div class="server-info">
+                    <div class="server-ip">
+                        <span class="ip-label">IP del servidor:</span>
+                        <div class="ip-container">
+                            <span class="ip-text" id="server-ip">play.unitynetwork.net</span>
+                            <button class="copy-btn" id="copy-ip" title="Copiar IP">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="server-status">
+                        <div class="status-indicator">
+                            <span class="status-dot" id="status-dot"></span>
+                            <span class="status-text" id="status-text">Conectando...</span>
+                            <span class="connection-status" id="connection-status">Offline</span>
+                        </div>
+                        <div class="players-count">
+                            <span id="players-online">0</span> jugadores online
+                        </div>
+                        <div class="online-players-preview" id="online-players-preview">
+                            <div class="online-players-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <span>¡IP copiada al portapapeles!</span>
+        </div>
+    </section>
+
+    <!-- Modos de Juego -->
+    <section class="modes" id="modos">
+        <div class="container">
+            <h2 class="section-title">Modos de Juego</h2>
+            <div class="modes__grid">
+                <div class="mode-card" data-aos="fade-up">
+                    <div class="mode-card__icon">🏞️</div>
+                    <h3 class="mode-card__title">Survival</h3>
+                    <p class="mode-card__description">Sobrevive en un mundo lleno de desafíos y construye tu imperio</p>
+                </div>
+                
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mode-card__icon">☁️</div>
+                    <h3 class="mode-card__title">SkyBlock</h3>
+                    <p class="mode-card__description">Comienza en una isla flotante y expande tu territorio</p>
+                </div>
+                
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mode-card__icon">⚔️</div>
+                    <h3 class="mode-card__title">PvP</h3>
+                    <p class="mode-card__description">Demuestra tus habilidades en combate contra otros jugadores</p>
+                </div>
+                
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mode-card__icon">🎮</div>
+                    <h3 class="mode-card__title">Minigames</h3>
+                    <p class="mode-card__description">Diviértete con una variedad de minijuegos únicos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comunidad -->
+    <section class="community" id="comunidad">
+        <div class="container">
+            <h2 class="section-title">Nuestra Comunidad</h2>
+            
+            <div class="community__content">
+                <div class="ranking">
+                    <h3 class="ranking__title">Top Jugadores</h3>
+                    <div class="ranking__list">
+                        <div class="player-item">
+                            <span class="player-rank">#1</span>
+                            <span class="player-name">ShadowKnight</span>
+                            <span class="player-score">15,420 pts</span>
+                        </div>
+                        <div class="player-item">
+                            <span class="player-rank">#2</span>
+                            <span class="player-name">CrystalMage</span>
+                            <span class="player-score">14,890 pts</span>
+                        </div>
+                        <div class="player-item">
+                            <span class="player-rank">#3</span>
+                            <span class="player-name">FireBuilder</span>
+                            <span class="player-score">13,750 pts</span>
+                        </div>
+                        <div class="player-item">
+                            <span class="player-rank">#4</span>
+                            <span class="player-name">IceWarrior</span>
+                            <span class="player-score">12,340 pts</span>
+                        </div>
+                        <div class="player-item">
+                            <span class="player-rank">#5</span>
+                            <span class="player-name">StormCrafter</span>
+                            <span class="player-score">11,920 pts</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="staff">
+                    <h3 class="staff__title">Nuestro Staff</h3>
+                    <div class="staff__grid">
+                        <div class="staff-member">
+                            <div class="staff-member__role owner">Owner</div>
+                            <div class="staff-member__name">UnityAdmin</div>
+                        </div>
+                        <div class="staff-member">
+                            <div class="staff-member__role admin">Admin</div>
+                            <div class="staff-member__name">TechMaster</div>
+                        </div>
+                        <div class="staff-member">
+                            <div class="staff-member__role mod">Moderador</div>
+                            <div class="staff-member__name">GuardianPro</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="2847" id="total-players">0</div>
+                        <div class="stat-label">Jugadores Registrados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="156" id="online-count">0</div>
+                        <div class="stat-label">Jugadores Online</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="42" id="linked-accounts">0</div>
+                        <div class="stat-label">Cuentas Vinculadas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Noticias -->
+    <section class="news" id="noticias">
+        <div class="container">
+            <h2 class="section-title">Últimas Noticias</h2>
+            <div class="news__grid">
+                <article class="news-card">
+                    <div class="news-card__date">15 Dic 2024</div>
+                    <h3 class="news-card__title">Nueva Actualización de SkyBlock</h3>
+                    <p class="news-card__excerpt">Hemos añadido nuevas islas, desafíos únicos y recompensas exclusivas para todos los jugadores de SkyBlock.</p>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-card__date">12 Dic 2024</div>
+                    <h3 class="news-card__title">Evento Navideño 2024</h3>
+                    <p class="news-card__excerpt">¡Únete a nuestro evento navideño especial! Nuevas misiones, recompensas festivas y sorpresas esperan.</p>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-card__date">8 Dic 2024</div>
+                    <h3 class="news-card__title">Mejoras en el Sistema PvP</h3>
+                    <p class="news-card__excerpt">Hemos optimizado el sistema de combate y añadido nuevas arenas para una experiencia PvP más equilibrada.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soporte -->
+    <section class="support" id="soporte">
+        <div class="container">
+            <h2 class="section-title">Soporte</h2>
+            
+            <div class="support__content">
+                <div class="rules">
+                    <h3 class="rules__title">Reglas del Servidor</h3>
+                    <ul class="rules__list">
+                        <li>Respeta a todos los jugadores y staff</li>
+                        <li>No uses hacks, cheats o mods prohibidos</li>
+                        <li>No hagas spam en el chat</li>
+                        <li>No construyas estructuras ofensivas</li>
+                        <li>Reporta cualquier bug o problema al staff</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 class="contact-form__title">Contacto</h3>
+                    <form class="form" id="contact-form">
+                        <div class="form__group">
+                            <input type="text" class="form__input" id="name" required>
+                            <label for="name" class="form__label">Nombre de usuario</label>
+                        </div>
+                        
+                        <div class="form__group">
+                            <input type="email" class="form__input" id="email" required>
+                            <label for="email" class="form__label">Email</label>
+                        </div>
+                        
+                        <div class="form__group">
+                            <select class="form__input" id="subject" required>
+                                <option value="">Selecciona un tema</option>
+                                <option value="bug">Reporte de Bug</option>
+                                <option value="appeal">Apelación de Ban</option>
+                                <option value="suggestion">Sugerencia</option>
+                                <option value="other">Otro</option>
+                            </select>
+                            <label for="subject" class="form__label">Asunto</label>
+                        </div>
+                        
+                        <div class="form__group">
+                            <textarea class="form__input" id="message" rows="5" required></textarea>
+                            <label for="message" class="form__label">Mensaje</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3 class="footer__title">Unity Network</h3>
+                    <p class="footer__description">Unidos en un solo mundo</p>
+                </div>
+                
+                <div class="footer__social">
+                    <a href="#" class="social-link" title="Discord">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" title="Twitter">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" title="YouTube">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Unity Network. Todos los derechos reservados.</p>
+                <p class="footer__disclaimer">Este servidor no está afiliado con Mojang ni Microsoft</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close" id="close-login">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="login-username" placeholder="Usuario o Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Iniciar Sesión</button>
+            </form>
+            <p class="modal-footer">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close" id="close-register">&times;</span>
+            <h2>Crear Cuenta</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <input type="text" id="register-username" placeholder="Nombre de usuario" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="register-email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="register-password" placeholder="Contraseña" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="register-uuid" placeholder="UUID de Minecraft (opcional)">
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Crear Cuenta</button>
+            </form>
+            <p class="modal-footer">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <span class="close" id="close-profile">&times;</span>
+            <h2>Mi Perfil</h2>
+            <div class="profile-info">
+                <div class="profile-field">
+                    <label>Usuario:</label>
+                    <span id="profile-username">admin</span>
+                </div>
+                <div class="profile-field">
+                    <label>Email:</label>
+                    <span id="profile-email">admin@unitynetwork.net</span>
+                </div>
+                <div class="profile-field">
+                    <label>Rol:</label>
+                    <span id="profile-role">admin</span>
+                </div>
+                <div class="profile-field">
+                    <label>UUID Minecraft:</label>
+                    <span id="profile-uuid">550e8400-e29b-41d4-a716-446655440000</span>
+                </div>
+                <div class="profile-field">
+                    <label>Tiempo de Juego:</label>
+                    <span>257h 0m</span>
+                </div>
+                <div class="profile-field">
+                    <label>Miembro desde:</label>
+                    <span>01/01/2024</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link Account Modal -->
+    <div class="modal" id="link-modal">
+        <div class="modal-content">
+            <span class="close" id="close-link">&times;</span>
+            <h2>Vincular Cuenta de Minecraft</h2>
+            <div id="link-content">
+                <p>Para vincular tu cuenta de Minecraft:</p>
+                <ol>
+                    <li>Haz clic en "Generar Código"</li>
+                    <li>Copia el código que aparezca</li>
+                    <li>En Minecraft ejecuta: <code>/link &lt;código&gt;</code></li>
+                </ol>
+                <button class="btn btn--primary" id="generate-link-code">Generar Código</button>
+                <div id="link-code-display" style="display: none;">
+                    <h3>Tu código de vinculación:</h3>
+                    <div class="link-code">
+                        <span id="link-code-text"></span>
+                        <button class="copy-btn" id="copy-link-code">Copiar</button>
+                    </div>
+                    <p class="link-instructions">Ejecuta en Minecraft: <code>/link <span id="link-code-command"></span></code></p>
+                    <p class="link-timer">Expira en: <span id="link-timer">10:00</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/websocket-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

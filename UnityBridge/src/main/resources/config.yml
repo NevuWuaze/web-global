@@ -1,0 +1,63 @@
+# Unity Bridge Plugin Configuration
+
+# API Configuration
+api:
+  # Base URL of your Unity Network API
+  url: "http://localhost:8000/backend/api"
+  # API Key for authentication
+  key: "unity_plugin_key_change_in_production"
+  # Request timeout in seconds
+  timeout: 10
+  # Retry attempts for failed requests
+  retry_attempts: 3
+
+# WebSocket Configuration (for real-time events)
+websocket:
+  enabled: true
+  url: "ws://localhost:3000"
+  reconnect_delay: 5000
+
+# Player Statistics
+stats:
+  # Track these statistics
+  track_kills: true
+  track_deaths: true
+  track_blocks_broken: true
+  track_blocks_placed: true
+  track_messages: true
+  track_playtime: true
+  
+  # Update interval in seconds
+  update_interval: 300
+  
+  # Batch size for bulk updates
+  batch_size: 50
+
+# Command Cooldowns (in seconds)
+cooldowns:
+  link: 30
+  stats: 5
+  playtime: 5
+
+# Messages
+messages:
+  prefix: "&a[Unity] &r"
+  link_success: "&aAccount linked successfully! Welcome to Unity Network."
+  link_failed: "&cFailed to link account. Please check your code."
+  link_already_linked: "&cYour account is already linked."
+  link_invalid_code: "&cInvalid or expired link code."
+  link_usage: "&cUsage: /link <code>"
+  stats_header: "&6=== &e%player% Stats &6==="
+  stats_kills: "&aKills: &f%kills%"
+  stats_deaths: "&cDeaths: &f%deaths%"
+  stats_kd: "&6K/D Ratio: &f%kd%"
+  stats_playtime: "&bPlaytime: &f%playtime%"
+  stats_blocks_broken: "&7Blocks Broken: &f%blocks_broken%"
+  stats_blocks_placed: "&2Blocks Placed: &f%blocks_placed%"
+  playtime_format: "&b%player% has played for &f%time%"
+  no_permission: "&cYou don't have permission to use this command."
+  player_not_found: "&cPlayer not found."
+  cooldown: "&cPlease wait %seconds% seconds before using this command again."
+
+# Debug mode
+debug: false

@@ -1,0 +1,35 @@
+name: UnityBridge
+version: 1.0.0
+main: net.unitynetwork.bridge.UnityBridge
+api-version: 1.20
+author: Fordx7
+description: Bridge plugin for Unity Network web integration
+website: https://unitynetwork.net
+
+commands:
+  link:
+    description: Link your Minecraft account to Unity Network
+    usage: /link <code>
+    permission: unity.link
+  stats:
+    description: View your statistics
+    usage: /stats [player]
+    permission: unity.stats
+  playtime:
+    description: View playtime information
+    usage: /playtime [player]
+    permission: unity.playtime
+
+permissions:
+  unity.link:
+    description: Allows linking account
+    default: true
+  unity.stats:
+    description: Allows viewing stats
+    default: true
+  unity.playtime:
+    description: Allows viewing playtime
+    default: true
+  unity.admin:
+    description: Admin permissions
+    default: op
